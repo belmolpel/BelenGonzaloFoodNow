@@ -1,0 +1,28 @@
+<!-- Estats: normal, seleccionat (quantitat > 0) i no disponible -->
+<article class="dish-card" [class.selected]="quantity() > 0" [class.unavailable]="!dish().isAvailable">
+  <div class="info">
+    <!-- El nom és un botó de veritat: funciona amb teclat i el lector de pantalla diu què fa -->
+    <h3>
+      <button type="button" class="name" (click)="open.emit()">{{ dish().name }}</button>
+    </h3>
+    <p class="description">{{ dish().description }}</p>
+    <div class="tags">
+      <fn-price-tag [amount]="dish().price" />
+      @if (dish().isVegetarian) {
+        <ion-badge color="secondary">Vegetarià</ion-badge>
+      }
+    </div>
+  </div>
+
+  <!-- Prevenció d'errors: un plat no disponible no té selector, i ho diu amb text -->
+  @if (dish().isAvailable) {
+    <fn-quantity-stepper
+      [quantity]="quantity()"
+      [max]="maxQuantity()"
+      [label]="dish().name"
+      (quantityChange)="quantityChange.emit($event)"
+    />
+  } @else {
+    <ion-note>No disponible avui</ion-note>
+  }
+</article>

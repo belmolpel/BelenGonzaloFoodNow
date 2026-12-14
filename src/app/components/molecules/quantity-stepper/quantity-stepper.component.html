@@ -1,0 +1,23 @@
+<div class="stepper" role="group" [attr.aria-label]="'Quantitat de ' + label()">
+  <ion-button
+    fill="outline"
+    shape="round"
+    [disabled]="!canDecrease()"
+    [attr.aria-label]="'Lleva una unitat de ' + label()"
+    (click)="decrease()"
+  >
+    <ion-icon slot="icon-only" name="remove-outline" aria-hidden="true" />
+  </ion-button>
+
+  <!-- aria-live: el lector de pantalla llig el número nou quan canvia -->
+  <span class="value" aria-live="polite">{{ quantity() }}</span>
+
+  <ion-button
+    shape="round"
+    [disabled]="!canIncrease()"
+    [attr.aria-label]="'Afig una unitat de ' + label()"
+    (click)="increase()"
+  >
+    <ion-icon slot="icon-only" name="add-outline" aria-hidden="true" />
+  </ion-button>
+</div>

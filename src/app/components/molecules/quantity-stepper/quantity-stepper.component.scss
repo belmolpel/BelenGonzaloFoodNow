@@ -1,0 +1,19 @@
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--fn-space-2);
+}
+
+/* Llei de Fitts: cada botó fa com a mínim 44 × 44 px */
+ion-button {
+  min-width: var(--fn-tap-min);
+  min-height: var(--fn-tap-min);
+  margin: 0;
+}
+
+.value {
+  min-width: 2ch;
+  text-align: center;
+  font-weight: 700;
+  font-size: var(--fn-text-lg);
+}

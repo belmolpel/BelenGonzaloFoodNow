@@ -1,0 +1,66 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/profile" text="Perfil" />
+    </ion-buttons>
+    <ion-title>Guia d'estil</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <h1>Guia d'estil de FoodNow</h1>
+  <p class="intro">Tots els colors, mides i espais de l'app ixen d'aquests tokens. Cap pantalla no fa servir valors escrits a mà.</p>
+
+  <h2>Color</h2>
+  <div class="swatches">
+    @for (color of colors; track color.name) {
+      <div class="swatch" [style.background]="'var(' + color.variable + ')'" [style.color]="'var(' + color.textVariable + ')'">
+        <strong>{{ color.name }}</strong>
+        <code>{{ color.variable }}</code>
+        <span>Contrast amb el text: {{ color.contrast }}</span>
+      </div>
+    }
+  </div>
+
+  <h2>Tipografia</h2>
+  <p class="intro">Rubik per als títols i Nunito Sans per al text. Escala modular 1.25; cap text per davall de 14 px.</p>
+  @for (step of typeScale; track step.variable) {
+    <p class="type-sample" [style.font-size]="'var(' + step.variable + ')'">
+      {{ step.label }} <code>{{ step.variable }} · {{ step.size }}</code>
+    </p>
+  }
+
+  <h2>Espaiat</h2>
+  @for (space of spacing; track space) {
+    <div class="spacing-row">
+      <span class="bar" [style.width]="'var(' + space + ')'"></span>
+      <code>{{ space }}</code>
+    </div>
+  }
+
+  <h2>Components i estats</h2>
+  <div class="row">
+    <ion-button>Primari</ion-button>
+    <ion-button color="secondary">Secundari</ion-button>
+    <ion-button fill="outline">Contorn</ion-button>
+    <ion-button disabled>Desactivat</ion-button>
+  </div>
+  <div class="row">
+    <ion-chip color="primary"><ion-label>Xip actiu</ion-label></ion-chip>
+    <ion-chip outline color="medium"><ion-label>Xip inactiu</ion-label></ion-chip>
+    <ion-badge color="secondary">Vegetarià</ion-badge>
+    <ion-badge color="medium">Tancat ara</ion-badge>
+  </div>
+  <p class="intro">Navegueu amb la tecla Tab: el focus es veu amb un contorn taronja de 3 px.</p>
+  <h2>Biblioteca de components</h2>
+  <p>Proves dels components propis (Atomic Design). El selector ha d'anar de 0 a 10 i no passar d'ahí.</p>
+  <div class="demo-row">
+    <fn-price-tag [amount]="9.5" size="sm" />
+    <fn-price-tag [amount]="9.5" />
+    <fn-price-tag [amount]="9.5" size="lg" />
+  </div>
+  <div class="demo-row">
+    <fn-quantity-stepper label="Prova" [(quantity)]="demoQuantity" />
+    <span>Valor al pare: {{ demoQuantity }}</span>
+  </div>
+</ion-content>

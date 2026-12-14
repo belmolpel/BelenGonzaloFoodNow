@@ -1,0 +1,78 @@
+.address {
+  display: flex;
+  align-items: center;
+  gap: var(--fn-space-2);
+  margin: 0 0 var(--fn-space-4);
+  color: var(--fn-text-muted);
+  font-size: var(--fn-text-sm);
+}
+
+.cuisines {
+  display: flex;
+  gap: var(--fn-space-2);
+  overflow-x: auto;
+  padding-bottom: var(--fn-space-2);
+  margin-bottom: var(--fn-space-5);
+}
+
+ion-chip {
+  min-height: var(--fn-tap-min);
+  flex-shrink: 0;
+}
+
+.only-open {
+  min-height: var(--fn-tap-min);
+  margin: calc(-1 * var(--fn-space-3)) 0 var(--fn-space-4);
+}
+
+.count,
+.empty {
+  color: var(--fn-text-muted);
+  font-size: var(--fn-text-sm);
+  margin: calc(-1 * var(--fn-space-2)) 0 var(--fn-space-3);
+}
+
+ion-col {
+  padding: 0 var(--fn-space-2);
+}
+
+ion-card {
+  height: calc(100% - var(--fn-space-4));
+  margin: 0 0 var(--fn-space-4);
+  border-radius: var(--fn-radius-md);
+  background: var(--fn-surface);
+  box-shadow: none;
+  border: 1px solid var(--fn-border);
+}
+
+.cover {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+}
+
+ion-card-title {
+  font-family: var(--fn-font-display);
+  font-size: var(--fn-text-lg);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--fn-space-4);
+  margin: 0 0 var(--fn-space-2);
+  color: var(--fn-text-muted);
+  font-size: var(--fn-text-sm);
+
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--fn-space-1);
+  }
+}
+
+/* Tancat: es diu amb text (badge), no només amb un color apagat */
+.closed .cover {
+  filter: grayscale(1);
+  opacity: 0.6;
+}

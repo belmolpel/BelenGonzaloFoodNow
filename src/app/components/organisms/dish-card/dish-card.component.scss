@@ -1,0 +1,65 @@
+.dish-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--fn-space-3);
+  padding: var(--fn-space-3) var(--fn-space-4);
+  border-bottom: 1px solid var(--fn-border);
+  background: var(--fn-surface);
+  border-left: 4px solid transparent;
+}
+
+/* Seleccionat: vora i fons del color principal. El número del selector també ho diu. */
+.selected {
+  border-left-color: var(--ion-color-primary);
+  background: rgba(var(--ion-color-primary-rgb), 0.08);
+}
+
+/* Botó amb aspecte de títol: es pot tocar i té focus visible */
+.name {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  min-height: var(--fn-tap-min);
+  cursor: pointer;
+}
+
+.name:focus-visible {
+  outline: 3px solid var(--ion-color-primary);
+  outline-offset: 2px;
+}
+
+h3 {
+  margin: 0 0 var(--fn-space-1);
+  font-size: var(--fn-text-base);
+  font-weight: 700;
+}
+
+.description {
+  margin: 0;
+  color: var(--fn-text-muted);
+  font-size: var(--fn-text-sm);
+}
+
+.tags {
+  display: flex;
+  align-items: center;
+  gap: var(--fn-space-3);
+  margin-top: var(--fn-space-2);
+}
+
+/* No disponible: atenuat, però el text «No disponible avui» és el que ho diu */
+.unavailable .info {
+  opacity: 0.6;
+}
+
+ion-note {
+  color: var(--fn-text-muted);
+  font-size: var(--fn-text-sm);
+  text-align: right;
+}

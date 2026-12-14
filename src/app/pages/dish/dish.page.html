@@ -1,0 +1,29 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/restaurant" text="Carta" />
+    </ion-buttons>
+    <ion-title>{{ dish.name }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="photo" role="img" [attr.aria-label]="'Foto de ' + dish.name">
+    <ion-icon name="restaurant-outline" aria-hidden="true" />
+  </div>
+
+  <p class="restaurant-name">{{ restaurant.name }}</p>
+  <h1>{{ dish.name }}</h1>
+  <fn-price-tag class="price" [amount]="dish.price" size="lg" />
+  @if (dish.isVegetarian) {
+    <ion-badge color="secondary">Vegetarià</ion-badge>
+  }
+  <p class="description">{{ dish.description }}</p>
+</ion-content>
+
+<!-- Acció principal fixa a baix, a l'abast del polze (llei de Fitts) -->
+<ion-footer class="ion-padding">
+  <ion-button expand="block" size="large" [disabled]="!dish.isAvailable">
+    Afegir al carretó · {{ dish.price | currency: 'EUR' }}
+  </ion-button>
+</ion-footer>

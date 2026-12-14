@@ -1,0 +1,40 @@
+.photo {
+  height: 200px;
+  border-radius: var(--fn-radius-md);
+  background: rgba(var(--ion-color-primary-rgb), 0.12);
+  display: grid;
+  place-items: center;
+  margin-bottom: var(--fn-space-5);
+
+  ion-icon {
+    font-size: 72px;
+    color: var(--ion-color-primary);
+  }
+}
+
+.restaurant-name {
+  color: var(--fn-text-muted);
+  font-size: var(--fn-text-sm);
+  margin: 0 0 var(--fn-space-1);
+}
+
+/* El preu ara és l'àtom PriceTag (size="lg"); ací només es col·loca */
+.price {
+  display: block;
+  font-family: var(--fn-font-display);
+  margin: 0 0 var(--fn-space-3);
+}
+
+.description {
+  max-width: 65ch; /* paràgrafs de menys de 75 caràcters */
+}
+
+ion-footer {
+  background: var(--ion-background-color);
+}
+
+ion-button {
+  --border-radius: var(--fn-radius-md);
+  min-height: 52px;
+  font-weight: 700;
+}

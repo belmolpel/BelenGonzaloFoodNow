@@ -1,0 +1,33 @@
+.cover {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  display: block;
+}
+
+.header {
+  padding-bottom: 0;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: var(--fn-space-1);
+  color: var(--fn-text-muted);
+  font-size: var(--fn-text-sm);
+  margin: 0;
+}
+
+ion-list-header h2 {
+  margin: var(--fn-space-4) 0 0;
+}
+
+/* Peu amb el resum de la comanda */
+.summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--fn-surface);
+  border-top: 1px solid var(--fn-border);
+  font-weight: 700;
+}

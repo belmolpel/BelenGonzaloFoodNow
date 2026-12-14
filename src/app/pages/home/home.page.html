@@ -1,0 +1,82 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>FoodNow</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <p class="address">
+    <ion-icon name="location-outline" aria-hidden="true" />
+    Lliurar a <strong>Carrer Major, 12 · Carlet</strong>
+  </p>
+
+  <h1>Què et ve de gust hui?</h1>
+
+  <ion-searchbar
+    [(ngModel)]="searchTerm"
+    placeholder="Busca per nom o cuina"
+    aria-label="Busca restaurants per nom o tipus de cuina"
+  />
+
+  <div class="cuisines" role="group" aria-label="Filtra per tipus de cuina">
+    @for (c of cuisines; track c) {
+      <ion-chip
+        [outline]="selectedCuisine !== c"
+        [color]="selectedCuisine === c ? 'primary' : 'medium'"
+        (click)="toggleCuisine(c)"
+        [attr.aria-pressed]="selectedCuisine === c"
+      >
+        <ion-label>{{ c }}</ion-label>
+      </ion-chip>
+    }
+  </div>
+
+  <ion-toggle class="only-open" [(ngModel)]="onlyOpen" justify="space-between">
+    Només oberts
+  </ion-toggle>
+
+  <h2>Restaurants a prop</h2>
+  <p class="count" aria-live="polite">
+    {{ filteredRestaurants.length }} {{ filteredRestaurants.length === 1 ? 'restaurant' : 'restaurants' }}
+  </p>
+
+  <!-- Ampliació: una columna al mòbil i dues a partir de 768 px (tauleta) -->
+  <ion-grid class="ion-no-padding">
+    <ion-row>
+      @for (r of filteredRestaurants; track r.id) {
+        <ion-col size="12" sizeMd="6">
+          <ion-card button [routerLink]="['/restaurant', r.id]" [class.closed]="!r.isOpen">
+            <img [src]="r.image" alt="" class="cover" />
+            <ion-card-header>
+              <ion-card-title>{{ r.name }}</ion-card-title>
+              <ion-card-subtitle>{{ r.cuisine }}</ion-card-subtitle>
+            </ion-card-header>
+            <ion-card-content>
+              <p class="meta">
+                <span><ion-icon name="star-outline" aria-hidden="true" /> {{ r.rating | number: '1.1-1' }}</span>
+                <span><ion-icon name="time-outline" aria-hidden="true" /> {{ r.deliveryTime }} min</span>
+                <span>
+                  <ion-icon name="bicycle-outline" aria-hidden="true" />
+                  @if (r.deliveryFee === 0) { Enviament gratuït } @else { {{ r.deliveryFee | currency: 'EUR' }} }
+                </span>
+              </p>
+              @if (!r.isOpen) {
+                <ion-badge color="medium">Tancat ara</ion-badge>
+              }
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+      } @empty {
+        <ion-col size="12">
+          <p class="empty">
+            @if (searchTerm.trim()) {
+              No hi ha cap restaurant que coincidisca amb «{{ searchTerm }}».
+            } @else {
+              No hi ha cap restaurant amb aquests filtres.
+            }
+          </p>
+        </ion-col>
+      }
+    </ion-row>
+  </ion-grid>
+</ion-content>

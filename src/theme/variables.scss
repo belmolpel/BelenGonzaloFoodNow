@@ -1,0 +1,129 @@
+// ============================================================
+//  FoodNow · Design tokens (dia 4)
+//  - Colors generats amb l'eina de colors d'Ionic
+//  - Contrast comprovat amb WebAIM (WCAG 2.1, nivell AA)
+//  - Escala tipogràfica modular 1.25 sobre 16 px
+// ============================================================
+
+:root {
+  /* ---------- Color (5.4 · psicologia del color) ----------
+     primary   #c2410c  taronja: gana, energia, crida a l'acció     · 5,18:1 amb blanc
+     secondary #0f766e  verd blavós: frescor, confiança, «obert»     · 5,47:1 amb blanc
+     tertiary  #b45309  ambre: valoracions i ofertes                · 5,02:1 amb blanc */
+  --ion-color-primary: #c2410c;
+  --ion-color-primary-rgb: 194,65,12;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255,255,255;
+  --ion-color-primary-shade: #ab390b;
+  --ion-color-primary-tint: #c85424;
+  --ion-color-secondary: #0f766e;
+  --ion-color-secondary-rgb: 15,118,110;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255,255,255;
+  --ion-color-secondary-shade: #0d6861;
+  --ion-color-secondary-tint: #27847c;
+  --ion-color-tertiary: #b45309;
+  --ion-color-tertiary-rgb: 180,83,9;
+  --ion-color-tertiary-contrast: #ffffff;
+  --ion-color-tertiary-contrast-rgb: 255,255,255;
+  --ion-color-tertiary-shade: #9e4908;
+  --ion-color-tertiary-tint: #bc6422;
+
+  /* Fons i text */
+  --ion-background-color: #fff8f1;
+  --ion-background-color-rgb: 255,248,241;
+  --ion-text-color: #1f1a17;            /* 16,37:1 sobre el fons */
+  --ion-text-color-rgb: 31,26,23;
+  --fn-text-muted: #5b4f47;             /* 7,52:1 sobre el fons */
+  --fn-surface: #ffffff;
+  --fn-border: #eaded2;
+
+  /* ---------- Tipografia (5.5) ----------
+     Dues famílies com a màxim: Rubik (títols) i Nunito Sans (text). */
+  --ion-font-family: 'Nunito Sans Variable', 'Nunito Sans', Arial, sans-serif;
+  --fn-font-display: 'Rubik Variable', 'Rubik', Arial, sans-serif;
+
+  /* Escala 1.25: cap text per davall de 14 px */
+  --fn-text-sm: 14px;
+  --fn-text-base: 16px;
+  --fn-text-lg: 20px;
+  --fn-text-xl: 25px;
+  --fn-text-2xl: 31px;
+  --fn-leading: 1.5;                    /* line-height entre 1.4 i 1.6 */
+
+  /* ---------- Espaiat i formes ---------- */
+  --fn-space-1: 4px;
+  --fn-space-2: 8px;
+  --fn-space-3: 12px;
+  --fn-space-4: 16px;
+  --fn-space-5: 24px;
+  --fn-space-6: 32px;
+  --fn-radius-sm: 8px;
+  --fn-radius-md: 16px;
+  --fn-radius-pill: 999px;
+  --fn-tap-min: 44px;                   /* llei de Fitts: objectius tàctils de 44 px com a mínim */
+}
+
+/* ---------- Mode fosc ----------
+   Els colors de marca s'aclareixen perquè mantinguen el contrast sobre fons fosc. */
+@media (prefers-color-scheme: dark) {
+  /* :root.md i :root.ios tenen més especificitat que :root: dark.system.css d'Ionic
+     els fa servir per al fons i el text, i sense ells els nostres valors no guanyarien. */
+  :root,
+  :root.md,
+  :root.ios {
+    --ion-color-primary: #fb923c;
+    --ion-color-primary-rgb: 251,146,60;
+    --ion-color-primary-contrast: #1a1614;
+    --ion-color-primary-contrast-rgb: 26,22,20;
+    --ion-color-primary-shade: #dd8035;
+    --ion-color-primary-tint: #fb9d50;
+    --ion-color-secondary: #2dd4bf;
+    --ion-color-secondary-rgb: 45,212,191;
+    --ion-color-secondary-contrast: #1a1614;
+    --ion-color-secondary-contrast-rgb: 26,22,20;
+    --ion-color-secondary-shade: #28bba8;
+    --ion-color-secondary-tint: #42d8c5;
+    --ion-color-tertiary: #fdba74;
+    --ion-color-tertiary-rgb: 253,186,116;
+    --ion-color-tertiary-contrast: #1a1614;
+    --ion-color-tertiary-contrast-rgb: 26,22,20;
+    --ion-color-tertiary-shade: #dfa466;
+    --ion-color-tertiary-tint: #fdc182;
+
+    --ion-background-color: #1a1614;
+    --ion-background-color-rgb: 26,22,20;
+    --ion-text-color: #f5ede6;          /* 15,52:1 */
+    --ion-text-color-rgb: 245,237,230;
+    --fn-text-muted: #b8aba1;           /* 8,02:1 */
+    --fn-surface: #26201d;
+    --fn-border: #3a322d;
+
+    /* Superfícies d'Ionic que dark.system.css pinta de gris neutre */
+    --ion-item-background: var(--fn-surface);
+    --ion-card-background: var(--fn-surface);
+    --ion-toolbar-background: var(--fn-surface);
+    --ion-tab-bar-background: var(--fn-surface);
+  }
+}
+
+/* ---------- Estils base que fan servir els tokens ---------- */
+body {
+  font-size: var(--fn-text-base);
+  line-height: var(--fn-leading);
+}
+
+h1, h2, h3 {
+  font-family: var(--fn-font-display);
+  line-height: 1.2;
+  margin: 0 0 var(--fn-space-3);
+}
+h1 { font-size: var(--fn-text-2xl); }
+h2 { font-size: var(--fn-text-xl); }
+h3 { font-size: var(--fn-text-lg); }
+
+:focus-visible {
+  outline: 3px solid var(--ion-color-primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}

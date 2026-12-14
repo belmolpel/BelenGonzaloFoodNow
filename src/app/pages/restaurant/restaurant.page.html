@@ -1,0 +1,48 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" text="Inici" />
+    </ion-buttons>
+    <ion-title>{{ restaurant()!.name }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <img [src]="restaurant()!.image" alt="" class="cover" />
+
+  <section class="ion-padding header">
+    <h1>{{ restaurant()!.name }}</h1>
+    <p class="meta">
+      {{ restaurant()!.cuisine }} ·
+      <ion-icon name="star-outline" aria-hidden="true" /> {{ restaurant()!.rating | number: '1.1-1' }} ·
+      <ion-icon name="time-outline" aria-hidden="true" /> {{ restaurant()!.deliveryTime }} min
+    </p>
+  </section>
+
+  @for (category of categories; track category) {
+    @if (dishesIn(category).length > 0) {
+      <ion-list>
+        <ion-list-header>
+          <h2>{{ categoryLabels[category] }}</h2>
+        </ion-list-header>
+        @for (dish of dishesIn(category); track dish.id) {
+          <!-- inputs: [dish] i [quantity] · outputs: (quantityChange) i (open) -->
+          <fn-dish-card
+            [dish]="dish"
+            [quantity]="quantityOf(dish.id)"
+            (quantityChange)="setQuantity(dish.id, $event)"
+            (open)="openDish(dish)"
+          />
+        }
+      </ion-list>
+    }
+  }
+</ion-content>
+
+<!-- El resum només apareix quan hi ha algun plat triat -->
+@if (itemCount() > 0) {
+  <ion-footer class="ion-padding summary">
+    <span aria-live="polite">{{ itemCount() }} {{ itemCount() === 1 ? 'plat' : 'plats' }}</span>
+    <fn-price-tag [amount]="total()" size="lg" />
+  </ion-footer>
+}
