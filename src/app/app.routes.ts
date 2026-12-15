@@ -16,6 +16,7 @@ export const routes: Routes = [
   // A la SA3 passaran a ser rutes dinàmiques: restaurant/:id i dish/:dishId
   { path: 'restaurant/:id', loadComponent: () => import('./pages/restaurant/restaurant.page').then((m) => m.RestaurantPage) },
   { path: 'dish/:dishId', loadComponent: () => import('./pages/dish/dish.page').then((m) => m.DishPage) },
+  { path: 'checkout', loadComponent: () => import('./pages/checkout/checkout.page').then((m) => m.CheckoutPage) },
   { path: 'style-guide', loadComponent: () => import('./pages/style-guide/style-guide.page').then((m) => m.StyleGuidePage) },
   { path: '**', redirectTo: '' },
 ];

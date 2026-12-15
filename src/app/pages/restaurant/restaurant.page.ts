@@ -1,9 +1,9 @@
 import { Component, computed, inject, input, signal } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router,  RouterLink } from '@angular/router';
 import { DecimalPipe } from '@angular/common';
 import {
   IonHeader, IonToolbar, IonTitle, IonButtons, IonBackButton, IonContent,
-  IonList, IonListHeader, IonIcon, IonFooter,
+  IonList, IonListHeader, IonIcon, IonFooter,IonButton,
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { starOutline, timeOutline } from 'ionicons/icons';
@@ -22,7 +22,7 @@ import { PriceTagComponent } from '../../components/atoms/price-tag/price-tag.co
   imports: [
     DecimalPipe, DishCardComponent, PriceTagComponent,
     IonHeader, IonToolbar, IonTitle, IonButtons, IonBackButton, IonContent,
-    IonList, IonListHeader, IonIcon, IonFooter,
+    IonList, IonListHeader, IonIcon, IonFooter, IonButton, RouterLink
   ],
   templateUrl: './restaurant.page.html',
   styleUrl: './restaurant.page.scss',
@@ -61,7 +61,7 @@ export class RestaurantPage {
   // Output «open» de DishCard: la pàgina decideix on es va.
   // De moment el Detall mostra sempre el plat 101; a la part 2 es passarà dish.id a la ruta.
   openDish(dish: Dish): void {
-    this.router.navigate(['/dish']);
+    this.router.navigate(['/dish', dish.id]);
   }
 
   quantityOf(dishId: number): number {

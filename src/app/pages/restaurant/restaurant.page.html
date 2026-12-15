@@ -44,5 +44,9 @@
   <ion-footer class="ion-padding summary">
     <span aria-live="polite">{{ itemCount() }} {{ itemCount() === 1 ? 'plat' : 'plats' }}</span>
     <fn-price-tag [amount]="total()" size="lg" />
+    <!-- Llei de Fitts: l'acció principal, gran i a baix -->
+    <ion-button routerLink="/checkout" expand="block" size="large">
+      Continuar amb la comanda
+    </ion-button>
   </ion-footer>
 }
